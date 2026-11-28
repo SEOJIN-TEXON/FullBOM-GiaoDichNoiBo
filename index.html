@@ -186,6 +186,7 @@ tr.tot td{background:#fff2cc;font-weight:600;border-top:2px solid #e0b93a;positi
 .scope button:hover{opacity:1;background:rgba(255,255,255,.12)}
 .scope button.on{background:#fff;color:var(--pri);opacity:1;font-weight:600}
 .scope .n{font-size:10px;background:rgba(0,0,0,.08);border-radius:8px;padding:0 5px}
+.idata.full{max-width:none}
 .idata.one{grid-template-columns:1fr;max-width:900px}
 .abar{display:flex;align-items:center;gap:16px;justify-content:space-between;border-left:5px solid #2e7d32}
 .abar.pend{border-left-color:#e69500;background:#fffbf0}
@@ -212,6 +213,11 @@ textarea.pz:focus{outline:none;border-color:var(--pri2);background:#eaf2fb}
 table.mt{margin-top:6px}table.mt td{padding:2px 4px}
 table.mt input,table.mt select{width:100%;font:inherit;padding:2px 6px;border:1px solid #e0b93a;background:#fff8dc;border-radius:4px}
 .start a{cursor:pointer}
+.fbt{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:6px}
+.fbt td{white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.fbt tr.l1 td{font-weight:600;background:#eef4fb}
+.fbt td.rn{color:#999;text-align:right}
+.icard.compact textarea.pz{height:52px}
 td.emptyA{line-height:2.4;font-size:13.5px;color:var(--ink)}td.emptyA button{margin:0 4px;padding:3px 12px}
 .pill{display:inline-block;padding:0 7px;border-radius:9px;background:var(--bg);font-size:11px;color:var(--mut)}
 </style>
@@ -842,8 +848,8 @@ vi: `<section class="g-hero">
   </div></div>
   <div class="g-step"><div class="g-no">2</div><div class="g-body">
     <h3>Dán dữ liệu</h3>
-    <p>Mở tab <button class="g-btn" data-pick="1">📥 Dữ liệu</button>, copy FULL BOM và danh sách SP trong Excel → bấm vào ô nét đứt tương ứng → <b>Ctrl+V</b> (bảng Quy đổi ở tab <a data-go="Q">🔁 Quy đổi</a>), rồi bấm <b>▶ Phân tích</b>. Dữ liệu được lưu trên máy này, lần sau mở tool không cần dán lại.</p>
-    <p class="g-small">Vẫn có thể đọc từ 1 file Excel (nút "Đọc từ file Excel…" trong tab Dữ liệu, hoặc kéo thả file vào trang).</p>
+    <p>Mở tab <button class="g-btn" data-pick="1">📥 Full BOM</button>, copy FULL BOM trong Excel → bấm vào ô nét đứt → <b>Ctrl+V</b>; bảng FULL BOM hiện ngay bên dưới để kiểm tra / lọc (bảng Quy đổi ở tab <a data-go="Q">🔁 Quy đổi</a>), rồi bấm <b>▶ Phân tích</b>. Dữ liệu được lưu trên máy này, lần sau mở tool không cần dán lại.</p>
+    <p class="g-small">Vẫn có thể đọc từ 1 file Excel (nút "Đọc từ file Excel…" trong tab Full BOM, hoặc kéo thả file vào trang).</p>
   </div></div>
   <div class="g-step"><div class="g-no">3</div><div class="g-body">
     <h3>Nhập số lượng</h3>
@@ -857,7 +863,7 @@ vi: `<section class="g-hero">
 </div>
 <h2>Các tab</h2>
 <div class="g-tabs">
-  <div data-go="I"><b>📥 Dữ liệu</b><p>Dán FULL BOM, danh sách sản phẩm + số lượng; kiểm tra cột, xem trước dữ liệu và bấm ▶ Phân tích.</p></div>
+  <div data-go="I"><b>📥 Full BOM</b><p>Dán FULL BOM; kiểm tra cột và xem / lọc toàn bộ FULL BOM trong bảng; nút ▶ Phân tích.</p></div>
   <div data-go="Q"><b>🔁 Quy đổi</b><p>Bảng Server → đơn vị nội bộ → EPE/FDI; sửa trực tiếp hoặc dán từ Excel.</p></div>
   <div data-go="S"><b>🔢 Số lượng</b><p>Danh sách mã sản phẩm + số lượng cần phân tích; đồng bộ với tab A.</p></div>
   <div data-go="A"><b>A. Sản phẩm</b><p>Danh sách nhập + thông tin FULL BOM + <b>kiểm tra lỗi</b> (thiếu BOM, BOM trùng, BQty sai, nhảy Level, Server mới…). <span class="g-ok">OK</span> = không lỗi.</p></div>
@@ -894,8 +900,8 @@ en: `<section class="g-hero">
   </div></div>
   <div class="g-step"><div class="g-no">2</div><div class="g-body">
     <h3>Paste the data</h3>
-    <p>Open the <button class="g-btn" data-pick="1">📥 Data</button> tab, copy the FULL BOM and the product list in Excel → click the matching dashed box → <b>Ctrl+V</b> (mapping in the <a data-go="Q">🔁 Mapping</a> tab), then click <b>▶ Analyze</b>. Data is saved on this computer, so there is no need to paste again next time.</p>
-    <p class="g-small">You can still read from an Excel file ("Read from an Excel file…" in the Data tab, or drag & drop it onto the page).</p>
+    <p>Open the <button class="g-btn" data-pick="1">📥 Full BOM</button> tab, copy the FULL BOM in Excel → click the dashed box → <b>Ctrl+V</b>; the FULL BOM table appears below for checking / filtering (mapping in the <a data-go="Q">🔁 Mapping</a> tab), then click <b>▶ Analyze</b>. Data is saved on this computer, so there is no need to paste again next time.</p>
+    <p class="g-small">You can still read from an Excel file ("Read from an Excel file…" in the Full BOM tab, or drag & drop it onto the page).</p>
   </div></div>
   <div class="g-step"><div class="g-no">3</div><div class="g-body">
     <h3>Enter quantities</h3>
@@ -909,7 +915,7 @@ en: `<section class="g-hero">
 </div>
 <h2>Tabs</h2>
 <div class="g-tabs">
-  <div data-go="I"><b>📥 Data</b><p>Paste the FULL BOM, product list + quantities; check detected columns, preview the data and click ▶ Analyze.</p></div>
+  <div data-go="I"><b>📥 Full BOM</b><p>Paste the FULL BOM; check detected columns and view / filter the whole FULL BOM in a table; ▶ Analyze button.</p></div>
   <div data-go="Q"><b>🔁 Mapping</b><p>Server → internal unit → EPE/FDI table; edit directly or paste from Excel.</p></div>
   <div data-go="S"><b>🔢 Quantities</b><p>Product codes + quantities to analyze; synced with tab A.</p></div>
   <div data-go="A"><b>A. Products</b><p>Your list + FULL BOM info + <b>error checks</b> (missing BOM, duplicate BOM, bad BQty, Level jump, new Server…). <span class="g-ok">OK</span> = no error.</p></div>
@@ -946,8 +952,8 @@ ko: `<section class="g-hero">
   </div></div>
   <div class="g-step"><div class="g-no">2</div><div class="g-body">
     <h3>데이터 붙여넣기</h3>
-    <p><button class="g-btn" data-pick="1">📥 데이터</button> 탭을 열고 Excel에서 FULL BOM과 제품 목록을 복사 → 해당 점선 상자 클릭 → <b>Ctrl+V</b> (변환표는 <a data-go="Q">🔁 변환표</a> 탭), 그다음 <b>▶ 분석</b>을 누르세요. 데이터는 이 PC에 저장되어 다음에 다시 붙여넣을 필요가 없습니다.</p>
-    <p class="g-small">Excel 파일에서 읽기도 가능합니다 (데이터 탭의 "Excel 파일에서 읽기…" 또는 파일 끌어다 놓기).</p>
+    <p><button class="g-btn" data-pick="1">📥 Full BOM</button> 탭을 열고 Excel에서 FULL BOM을 복사 → 점선 상자 클릭 → <b>Ctrl+V</b>; 아래에 FULL BOM 표가 표시되어 확인 / 필터 가능 (변환표는 <a data-go="Q">🔁 변환표</a> 탭), 그다음 <b>▶ 분석</b>을 누르세요. 데이터는 이 PC에 저장되어 다음에 다시 붙여넣을 필요가 없습니다.</p>
+    <p class="g-small">Excel 파일에서 읽기도 가능합니다 (Full BOM 탭의 "Excel 파일에서 읽기…" 또는 파일 끌어다 놓기).</p>
   </div></div>
   <div class="g-step"><div class="g-no">3</div><div class="g-body">
     <h3>수량 입력</h3>
@@ -961,7 +967,7 @@ ko: `<section class="g-hero">
 </div>
 <h2>탭 설명</h2>
 <div class="g-tabs">
-  <div data-go="I"><b>📥 데이터</b><p>FULL BOM, 제품 목록 + 수량 붙여넣기; 인식된 열 확인, 미리보기 후 ▶ 분석.</p></div>
+  <div data-go="I"><b>📥 Full BOM</b><p>FULL BOM 붙여넣기; 인식된 열 확인, 전체 FULL BOM 표 보기 / 필터; ▶ 분석 버튼.</p></div>
   <div data-go="Q"><b>🔁 변환표</b><p>서버 → 내부 법인 → EPE/FDI 표; 직접 수정하거나 Excel에서 붙여넣기.</p></div>
   <div data-go="S"><b>🔢 수량</b><p>분석할 제품 코드 + 수량; A 탭과 동기화.</p></div>
   <div data-go="A"><b>A. 제품</b><p>입력 목록 + FULL BOM 정보 + <b>오류 검사</b> (BOM 누락, BOM 중복, BQty 오류, Level 건너뜀, 신규 서버…). <span class="g-ok">OK</span> = 오류 없음.</p></div>
@@ -1020,9 +1026,9 @@ Object.assign(I, {
   xSmpFile: ['FullBom_mau', 'FullBom_template', 'FullBom_양식']
 });
 Object.assign(I, {
-  pick: ['📥 Dữ liệu', '📥 Data', '📥 데이터'], pickTip: ['Mở tab nhập dữ liệu (dán FULL BOM, Quy đổi, danh sách SP)', 'Open the data tab (paste FULL BOM, mapping, product list)', '데이터 탭 열기 (FULL BOM, 변환표, 제품 목록 붙여넣기)'],
+  pick: ['📥 Full BOM', '📥 Full BOM', '📥 Full BOM'], pickTip: ['Mở tab nhập dữ liệu (dán FULL BOM, Quy đổi, danh sách SP)', 'Open the data tab (paste FULL BOM, mapping, product list)', 'Full BOM 탭 열기 (FULL BOM, 변환표, 제품 목록 붙여넣기)'],
   reloadTip: ['Đọc lại file Excel đã mở (sau khi sửa trong Excel)', 'Reload the opened Excel file (after editing it)', '열었던 Excel 파일 다시 읽기 (수정 후)'],
-  tI: ['📥 Dữ liệu', '📥 Data', '📥 데이터'], srcPaste: ['Dữ liệu đã dán', 'Pasted data', '붙여넣은 데이터'], noData: ['Chưa có dữ liệu', 'No data yet', '데이터 없음'],
+  tI: ['📥 Full BOM', '📥 Full BOM', '📥 Full BOM'], srcPaste: ['Dữ liệu đã dán', 'Pasted data', '붙여넣은 데이터'], noData: ['Chưa có dữ liệu', 'No data yet', '데이터 없음'],
   infoTip: ['FULL BOM: {0} dòng · {1} sản phẩm · Quy đổi: {2} Server · cập nhật {3}', 'FULL BOM: {0} rows · {1} products · Mapping: {2} servers · updated {3}', 'FULL BOM: {0}행 · 제품 {1}개 · 변환표: 서버 {2}개 · 업데이트 {3}'],
   tNoStore: ['Trình duyệt không cho lưu dữ liệu trên máy – lần sau mở lại cần dán lại FULL BOM.', 'The browser does not allow local storage – you will need to paste the FULL BOM again next time.', '브라우저가 로컬 저장을 허용하지 않습니다 – 다음에 FULL BOM을 다시 붙여넣어야 합니다.'],
   tPasteNone2: ['Clipboard không có dữ liệu – hãy copy vùng dữ liệu trong Excel trước.', 'The clipboard is empty – copy the range in Excel first.', '클립보드가 비어 있습니다 – 먼저 Excel에서 범위를 복사하세요.'],
@@ -1051,9 +1057,9 @@ Object.assign(I, {
   iListNote: ['Phạm vi "Theo danh sách": chỉ phân tích các mã này.', 'Scope "Product list": only these codes are analyzed.', '"제품 목록" 범위: 이 코드만 분석합니다.'],
   iListAll: ['Phạm vi "Toàn bộ BOM": phân tích mọi FULL BOM; danh sách này chỉ dùng để lấy số lượng theo mã.', 'Scope "All BOMs": every FULL BOM is analyzed; this list only supplies quantities by code.', '"BOM 전체" 범위: 모든 FULL BOM 분석; 이 목록은 코드별 수량에만 사용됩니다.'],
   iReading: ['Đang đọc dữ liệu dán…', 'Reading pasted data…', '붙여넣은 데이터 읽는 중…'],
-  start: ['<b>📥 Bắt đầu: dán dữ liệu ở tab Dữ liệu</b><br>Copy FULL BOM (kèm dòng tiêu đề), bảng Quy đổi và danh sách sản phẩm + số lượng từ Excel rồi dán vào tab <b>📥 Dữ liệu</b>.<br>Kết quả hiện ngay · bấm ⬇ Xuất Excel để lưu.',
-    '<b>📥 Start: paste your data in the Data tab</b><br>Copy the FULL BOM (with header row), the mapping table and the product list + quantities from Excel and paste them into the <b>📥 Data</b> tab.<br>Results appear instantly · click ⬇ Export Excel to save.',
-    '<b>📥 시작: 데이터 탭에 붙여넣기</b><br>Excel에서 FULL BOM(헤더 행 포함), 변환표, 제품 목록 + 수량을 복사하여 <b>📥 데이터</b> 탭에 붙여넣으세요.<br>결과가 즉시 표시됩니다 · ⬇ Excel 내보내기로 저장.']
+  start: ['<b>📥 Bắt đầu: dán dữ liệu ở tab Full BOM</b><br>Copy FULL BOM (kèm dòng tiêu đề), bảng Quy đổi và danh sách sản phẩm + số lượng từ Excel rồi dán vào tab <b>📥 Full BOM</b>.<br>Kết quả hiện ngay · bấm ⬇ Xuất Excel để lưu.',
+    '<b>📥 Start: paste your data in the Full BOM tab</b><br>Copy the FULL BOM (with header row), the mapping table and the product list + quantities from Excel and paste them into the <b>📥 Full BOM</b> tab.<br>Results appear instantly · click ⬇ Export Excel to save.',
+    '<b>📥 시작: Full BOM 탭에 붙여넣기</b><br>Excel에서 FULL BOM(헤더 행 포함), 변환표, 제품 목록 + 수량을 복사하여 <b>📥 Full BOM</b> 탭에 붙여넣으세요.<br>결과가 즉시 표시됩니다 · ⬇ Excel 내보내기로 저장.']
 });
 Object.assign(I, {
   tQ: ['🔁 Quy đổi', '🔁 Mapping', '🔁 변환표'],
@@ -1088,6 +1094,20 @@ Object.assign(I, {
     '코드가 없습니다. {0}(기존 목록 붙여넣기) 또는 {1}(BOM 전체로 목록 만들기)을 누르세요.']
 });
 
+Object.assign(I, {
+  tNeedQty: ['Bước tiếp theo: nhập mã + số lượng ở tab 🔢 Số lượng (hoặc bấm ▶ Phân tích để lấy toàn bộ mã FULL BOM).', 'Next: enter codes + quantities in the 🔢 Quantities tab (or click ▶ Analyze to take every FULL BOM code).', '다음: 🔢 수량 탭에 코드 + 수량 입력 (또는 ▶ 분석을 눌러 FULL BOM 전체 코드 사용).'],
+  iStPend: ['Đã có dữ liệu – kết quả tự tính lại mỗi khi thay đổi.', 'Data loaded – results recalculate on every change.', '데이터 준비 완료 – 변경할 때마다 자동으로 다시 계산됩니다.'],
+  iStReady: ['FULL BOM đã có – nhập số lượng ở tab 🔢 Số lượng, hoặc bấm ▶ Phân tích để lấy toàn bộ mã.', 'FULL BOM loaded – enter quantities in the 🔢 Quantities tab, or click ▶ Analyze to take every code.', 'FULL BOM 준비 – 🔢 수량 탭에 수량을 입력하거나 ▶ 분석으로 모든 코드를 사용하세요.'],
+  iStDone: ['✔ Đã phân tích – kết quả ở các tab A–E, tự tính lại mỗi khi dữ liệu / số lượng / quy đổi thay đổi.', '✔ Analyzed – results in tabs A–E, recalculated whenever data / quantities / mapping change.', '✔ 분석 완료 – 결과는 A–E 탭, 데이터 / 수량 / 변환표가 바뀔 때마다 자동 재계산.'],
+  iStHint: ['Trình tự: dán FULL BOM → (kiểm tra tab 🔁 Quy đổi) → nhập tab 🔢 Số lượng. Mỗi thay đổi đều tự tính lại; nút ▶ Phân tích để tính lại và mở tab A.', 'Order: paste FULL BOM → (check the 🔁 Mapping tab) → fill the 🔢 Quantities tab. Every change recalculates; ▶ Analyze recalculates and opens tab A.', '순서: FULL BOM 붙여넣기 → (🔁 변환표 확인) → 🔢 수량 입력. 변경 시 자동 재계산; ▶ 분석은 재계산 후 A 탭을 엽니다.']
+});
+
+Object.assign(I, {
+  iBomT: ['Dán dữ liệu FULL BOM', 'Paste FULL BOM data', 'FULL BOM 데이터 붙여넣기'],
+  fbT: ['Bảng FULL BOM', 'FULL BOM table', 'FULL BOM 표'],
+  fbHint: ['Toàn bộ dòng đã dán · nút ▾ trên tiêu đề để lọc / sắp xếp như Excel · dòng Level 1 tô đậm · cột # = số dòng trong Excel', 'All pasted rows · ▾ on a header filters / sorts like Excel · Level 1 rows in bold · # = Excel row number', '붙여넣은 전체 행 · 제목의 ▾로 Excel처럼 필터/정렬 · Level 1 행 굵게 · # = Excel 행 번호']
+});
+
 let lang = (() => { try { return localStorage.getItem('bomnb_lang') || 'vi'; } catch (e) { return 'vi'; } })();
 if (!['vi', 'en', 'ko'].includes(lang)) lang = 'vi';
 const tr = (...a) => t(...a);
@@ -1104,7 +1124,7 @@ let lastFile = null;
 let res = null;
 let list = LS.get('bomnb_list', []);     // [{code, qty}]
 let tab = 'G';   // khi mở app luôn hiện tab Hướng dẫn
-const st = { q: { A: '', B: '', C: '', D: '', S: '' }, prod: { C: '', D: '' }, sort: {}, limit: { D: 1500, B: 1500 } };
+const st = { q: { A: '', B: '', C: '', D: '', S: '', F: '' }, prod: { C: '', D: '' }, sort: {}, limit: { D: 1500, B: 1500, F: 1000 } };
 
 // ---------------- đọc file (Web Worker, dự phòng chạy luồng chính) ----------------
 function parseInWorker(buf) {
@@ -1208,8 +1228,8 @@ function saveList() { LS.set('bomnb_list', list); }
 function rootCodes() { return (wbData && wbData.roots) || []; }
 function resetView() {
   closeFilter();
-  ['A', 'B', 'C', 'D'].forEach(x => { st.f[x] = {}; st.q[x] = ''; st.sort[x] = null; });
-  st.limit.B = st.limit.D = 1500;
+  ['A', 'B', 'C', 'D', 'F'].forEach(x => { st.f[x] = {}; st.q[x] = ''; st.sort[x] = null; });
+  st.limit.B = st.limit.D = 1500; st.limit.F = 1000;
 }
 function listFromA(silent) {
   const A = wbData && wbData.sheetA; const out = [];
@@ -1325,7 +1345,7 @@ $('#sum').addEventListener('click', (e) => {
 });
 
 // ---------- cột + bộ lọc kiểu Excel ----------
-st.f = { A: {}, B: {}, C: {}, D: {} };   // st.f[tab][colIdx] = Set giá trị được chọn
+st.f = { A: {}, B: {}, C: {}, D: {}, F: {} };   // st.f[tab][colIdx] = Set giá trị được chọn
 const BLANK = '\u0000blank';
 const COLS = {
   A: [{ h: '#', k: 'no', ns: 1, nf: 1 }, { h: 'cCode', k: 'code' }, { h: 'cQty', k: 'qtyShow' }, { h: 'cDesc', k: 'desc' }, { h: 'cCK', k: 'ck' }, { h: 'cSrv', k: 'server' }, { h: 'cRev', k: 'rev' },
@@ -1352,7 +1372,7 @@ function applyF(t, rows, except) {
   const q = st.q[t].trim().toLowerCase();
   return rows.filter(r => {
     for (const i of keys) if (!passF(r, cols[i], f[i], t, +i)) return false;
-    if (q && !cols.some(c => c.k && String(Array.isArray(r[c.k]) ? r[c.k].join(' ') : r[c.k] ?? '').toLowerCase().includes(q))) return false;
+    if (q && !cols.some(c => c.k !== '' && c.k != null && String(Array.isArray(r[c.k]) ? r[c.k].join(' ') : r[c.k] ?? '').toLowerCase().includes(q))) return false;
     return true;
   });
 }
@@ -1366,7 +1386,7 @@ function sortRows(t, rows) {
     if (nx && ny) return (x - y) * dir; if (x === '' || x == null) return 1; if (y === '' || y == null) return -1;
     return String(x).localeCompare(String(y), 'vi', { numeric: true }) * dir; });
 }
-const hdr = (c) => c.h && c.h !== '#' ? t(c.h) : c.h;
+const hdr = (c) => c.raw ? c.h : c.h && c.h !== '#' ? t(c.h) : c.h;
 const bl = (v) => v === BLANK ? t('blank') : v;
 function thead(tb) {
   return '<thead><tr>' + COLS[tb].map((c, i) => {
@@ -1499,7 +1519,7 @@ function drawFList() {
   $('#flist').innerHTML = h;
 }
 function closeFilter() { $('#fpop').style.display = 'none'; fp = null; }
-function setF(t, i, f) { if (f) st.f[t][i] = f; else delete st.f[t][i]; st.limit.D = st.limit.B = 1500; render(); }
+function setF(t, i, f) { if (f) st.f[t][i] = f; else delete st.f[t][i]; st.limit.D = st.limit.B = 1500; st.limit.F = 1000; render(); }
 function applyFilterPopup() {
   const { t, i, vals } = fp; let sel = fp.sel;
   if (fp.q.trim()) sel = new Set(fpVisible().map(x => x.v).filter(v => sel.has(v)));
@@ -1557,6 +1577,7 @@ function openTopDlg(ctx) {
 }
 function rowsOf(t) {
   if (t === 'A') return rowsA();
+  if (t === 'F') return fbRows();
   if (!res) return [];
   if (t === 'B') return res.B.map(b => ({ ...b, np: b.prods.length, prodsArr: b.prods, pl: b.prods.join('; ') }));
   return t === 'C' ? res.C : res.D;
@@ -1748,10 +1769,11 @@ function pasteBom(text, append) {
     if (!hdrNew) { toast(t('tBomNoHdr'), 'err', { ms: 10000 }); return; }
     bomText = aoaToTSV(blk);
   }
-  bomAt = new Date(); bomCache = null; pending = true;
+  bomAt = new Date(); bomCache = null; pending = false;   // mọi thay đổi đều tự tính lại
   resetView(); buildData(); saveBom(); run();
   const n = wbData ? wbData.nCore : 0;
-  toast(t(append ? 'tBomApp' : 'tBomRep', N(append ? (hdrNew ? blk.length - 1 : blk.length) : n), N(n), N(wbData ? wbData.roots.length : 0), dur((performance.now() - t0) / 1000)) + '<br>' + t('tPressAnalyze'), 'ok', { key: 'bom', ms: 8000 });
+  toast(t(append ? 'tBomApp' : 'tBomRep', N(append ? (hdrNew ? blk.length - 1 : blk.length) : n), N(n), N(wbData ? wbData.roots.length : 0), dur((performance.now() - t0) / 1000)), 'ok', { key: 'bom', ms: 6000 });
+  if (res && !res.error) notifyResult(); else if (!res) toast(t('tNeedQty'), 'info', { key: 'res', act: [t('tS'), () => { tab = 'S'; render(); }] });
 }
 function clearBom() {
   bomText = ''; bomAt = null; bomCache = null; res = null; pending = false; saveBom(); buildData(); run();
@@ -1803,7 +1825,7 @@ function viewS() {
   const nCode = rows.filter(o => String(o.code ?? '').trim()).length, nQty = rows.filter(o => o.qty !== '' && o.qty != null).length;
   $('#tools').innerHTML = '<input type="search" placeholder="' + esc(t('search')) + '" data-q="S" value="' + esc(st.q.S || '') + '"><span class="pill">' + t('sCount', N(nCode), N(nQty)) + '</span>' +
     '<button id="bAdd">' + t('bAdd') + '</button>' + (wbData ? '<button id="bRoots" title="' + esc(t('bRootsT')) + '">' + t('bRoots') + '</button>' : '') +
-    '<button id="bClr" class="danger">🗑 ' + t('bClrAll') + '</button><span class="info" title="' + esc(t('sHint')) + '">ⓘ</span>';
+    '<button id="bClr" class="danger">🗑 ' + t('bClrAll') + '</button><button class="pri" id="iAnalyze"' + (wbData ? '' : ' disabled') + '>▶ ' + t('iAnalyze') + '</button><span class="info" title="' + esc(t('sHint')) + '">ⓘ</span>';
   let h = '<div class="wrap" style="background:#f4f6f8"><div class="idata one">' +
     '<section class="icard wide"><h3>' + t('iListT') + ' <span class="pill">' + N(nCode) + '</span></h3>' +
     '<textarea class="pz sm" id="pzList" placeholder="' + esc(t('pastePh')) + '"></textarea>' +
@@ -1817,6 +1839,36 @@ function viewS() {
       '<td class="c">' + has + '</td><td class="x" data-del="' + o.i + '" title="' + t('delRow') + '">✕</td></tr>';
   });
   $('#view').innerHTML = h + '</tbody></table></section></div></div>';
+}
+// ---- bảng FULL BOM (lọc từng cột như Excel) ----
+let fbCache = null;   // { aoa, rows, cols }
+function fbData() {
+  const core = wbData && wbData.core; if (!core) return null;
+  if (fbCache && fbCache.aoa === core) return fbCache;
+  const H0 = BOMEngine.findHeader(core), hdrRow = core[H0] || [];
+  let nC = hdrRow.length; while (nC > 0 && String(hdrRow[nC - 1] ?? '').trim() === '') nC--;
+  const cols = [{ h: '#', k: '_r', raw: 1 }];
+  for (let i = 0; i < nC; i++) cols.push({ h: String(hdrRow[i] ?? '').trim() || ('#' + (i + 1)), k: i, raw: 1 });
+  const rows = [];
+  for (let r = H0 + 1; r < core.length; r++) { const row = core[r]; if (!row || !row.some(v => v !== '' && v != null)) continue; row._r = r + 1; rows.push(row); }
+  const c = BOMEngine.findCols(hdrRow);
+  fbCache = { aoa: core, rows, cols, L: c.L };
+  return fbCache;
+}
+function fbRows() { const d = fbData(); return d ? d.rows : []; }
+function fbTable() {
+  const d = fbData(); if (!d) return '';
+  COLS.F = d.cols;
+  const rows = sortRows('F', applyF('F', d.rows));
+  toolbar('F', '<span class="info" title="' + esc(t('iHint')) + '">ⓘ</span>', rows.length, d.rows.length);
+  let h = '<section class="icard wide"><h3>' + t('fbT') + ' <span class="pill">' + N(rows.length) + ' / ' + N(d.rows.length) + '</span><span class="hint" style="font-weight:400;margin-left:8px">' + t('fbHint') + '</span></h3>' +
+    '<div class="fbt"><table>' + thead('F') + '<tbody>';
+  rows.slice(0, st.limit.F).forEach((r, x) => {
+    h += '<tr class="z' + (x % 2) + (d.L >= 0 && Number(r[d.L]) === 1 ? ' l1' : '') + '"><td class="rn">' + r._r + '</td>' +
+      d.cols.slice(1).map(c => { const v = r[c.k]; return '<td class="z' + (typeof v === 'number' ? ' r' : '') + '" title="' + esc(v) + '">' + (typeof v === 'number' ? fmt(v, 6) : esc(v)) + '</td>'; }).join('') + '</tr>';
+  });
+  if (!rows.length) h += '<tr><td colspan="' + d.cols.length + '" class="empty">' + t('noMatch') + '</td></tr>';
+  return h + '</tbody></table>' + more('F', rows.length) + '</div></section>';
 }
 // ---- tab 📥 Dữ liệu ----
 function viewI() {
@@ -1838,12 +1890,12 @@ function viewI() {
   }
   const abar = '<section class="icard wide abar' + (pending ? ' pend' : '') + '"><div><b>' + t(!core ? 'iStEmpty' : pending ? 'iStPend' : res ? 'iStDone' : 'iStReady') + '</b>' +
       '<div class="hint">' + t('iStHint') + '</div></div><button class="pri big" id="iAnalyze"' + (core ? '' : ' disabled') + '>▶ ' + t('iAnalyze') + '</button></section>';
-  $('#view').innerHTML = '<div class="wrap" style="background:#f4f6f8"><div class="idata">' + abar +
-    '<section class="icard wide"><h3><span class="inum">1</span>' + t('iBomT') + '</h3><div class="ist">' + st1 + '</div>' +
+  $('#view').innerHTML = '<div class="wrap" style="background:#f4f6f8"><div class="idata full">' + abar +
+    '<section class="icard wide' + (core ? ' compact' : '') + '"><h3><span class="inum">1</span>' + t('iBomT') + '</h3><div class="ist">' + st1 + '</div>' +
       '<textarea class="pz" id="pzBom" placeholder="' + esc(t('iBomPh')) + '"></textarea>' +
       '<div class="irow"><label><input type="radio" name="bm" value="rep" checked> ' + t('iRep') + '</label><label><input type="radio" name="bm" value="app"> ' + t('iApp') + '</label>' +
       '<span class="grow"></span><button id="iFile" title="' + esc(t('iFileT')) + '">📂 ' + t('iFile') + '</button>' + (core ? '<button id="iBomClr">🗑 ' + t('iBomClr') + '</button>' : '') + '</div>' +
-      '<p class="hint">' + t('iBomNote') + '</p>' + prev + '</section>' +
+      '<p class="hint">' + t('iBomNote') + '</p>' + (core ? '' : prev) + '</section>' + fbTable() +
     '</div></div>';
 }
 function bindDataTab() {
@@ -1859,7 +1911,7 @@ function bindDataTab() {
       const r = parsePaste(text).filter(o => o.code && !/\s/.test(o.code)); if (!r.length) { toast(t('tPasteNone'), 'warn'); return; }
       const app = pane.querySelector('[name=lm]:checked').value === 'app';
       list = app ? list.filter(o => String(o.code ?? '').trim()).concat(r) : r; saveList(); run();
-      if (pending || !res) toast(t(app ? 'tPasteApp' : 'tPasteRep', r.length), 'ok', { key: 'edit' }); else notifyResult(t(app ? 'tPasteApp' : 'tPasteRep', r.length));
+      if (!res) toast(t(app ? 'tPasteApp' : 'tPasteRep', r.length), 'ok', { key: 'edit' }); else notifyResult(t(app ? 'tPasteApp' : 'tPasteRep', r.length));
     }
   }, true);
   pane.addEventListener('input', (e) => {
@@ -2131,7 +2183,7 @@ function applyStatic() {
 function setLang(l) {
   if (l === lang) return;
   lang = l; try { localStorage.setItem('bomnb_lang', l); } catch (e) {}
-  ['A', 'B', 'C', 'D'].forEach(x => { st.f[x] = {}; });   // bộ lọc chứa chữ của ngôn ngữ cũ -> xóa
+  ['A', 'B', 'C', 'D', 'F'].forEach(x => { st.f[x] = {}; });   // bộ lọc chứa chữ của ngôn ngữ cũ -> xóa
   closeFilter(); applyStatic(); if (wbData) run(); else render();
   toast(t('tLang'), 'ok', { key: 'lang', ms: 2500 });
 }
