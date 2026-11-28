@@ -1,6 +1,6 @@
-# SEOJIN-TEXON – Tool phân tích mua bán nội bộ theo FULL BOM
+# FullBOM-GiaoDichNoiBo – Tool phân tích mua bán nội bộ theo FULL BOM (SEOJIN-TEXON)
 
-🔗 **Dùng ngay:** https://more-study.github.io/SEOJIN-TEXON/
+🔗 **Dùng ngay:** https://seojin-texon.github.io/FullBOM-GiaoDichNoiBo/
 
 Công cụ đọc **FULL BOM** và xác định các **giao dịch mua bán nội bộ** giữa các công ty tập đoàn SEOJIN-TEXON cần thực hiện để sản xuất sản phẩm: ai bán cho ai, mã hàng nào, số lượng bao nhiêu, theo thứ tự nào.
 
